@@ -1,0 +1,13 @@
+{
+  "github": {
+    "repository": "example/widget",
+    "project": 1,
+    "boardWriters": {
+      "owner": "maintainer",
+      "admitters": [],
+      "date": "2026-01-01"
+    }
+  },
+  "owner": "maintainer",
+  "admitters": []
+}

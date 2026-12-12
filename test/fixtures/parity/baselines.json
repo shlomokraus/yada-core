@@ -1,0 +1,225 @@
+{
+  "neutral": {
+    "admitted": {
+      "step": {
+        "action": {
+          "type": "Command",
+          "role": "Worker",
+          "key": "worker@admission-2026-11-23T09:00:00Z",
+          "body": "@worker\n🤖 **YADA**\n\nBrief: the text of issue #1 at its admission of 2026-11-23T09:00:00Z.\n\n<!-- yada-command:v1 {\"key\":\"worker@admission-2026-11-23T09:00:00Z\"} -->"
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "worker-running": {
+      "step": {
+        "waits": "The Worker run of https://github.test/issues/1#IC_w runs."
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "review-approved": {
+      "step": {
+        "action": {
+          "type": "Merge",
+          "pullRequest": {
+            "id": "PR_10",
+            "number": 10,
+            "url": "https://github.test/pull/10",
+            "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "cards": []
+    },
+    "check-failed": {
+      "step": {
+        "waits": "GitHub shows PR https://github.test/pull/10 as BLOCKED, not CLEAN."
+      },
+      "cards": []
+    },
+    "notice-posted": {
+      "step": {
+        "action": {
+          "type": "Merge",
+          "pullRequest": {
+            "id": "PR_10",
+            "number": 10,
+            "url": "https://github.test/pull/10",
+            "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "cards": []
+    }
+  },
+  "app": {
+    "admitted": {
+      "step": {
+        "action": {
+          "type": "Command",
+          "role": "Worker",
+          "key": "worker@admission-2026-11-23T09:00:00Z",
+          "body": "@worker\n🤖 **YADA**\n\nBrief: the text of issue #1 at its admission of 2026-11-23T09:00:00Z.\n\n<!-- yada-command:v1 {\"key\":\"worker@admission-2026-11-23T09:00:00Z\"} -->"
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "worker-running": {
+      "step": {
+        "waits": "The Worker run of https://github.test/issues/1#IC_w runs."
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "review-approved": {
+      "step": {
+        "action": {
+          "type": "Merge",
+          "pullRequest": {
+            "id": "PR_10",
+            "number": 10,
+            "url": "https://github.test/pull/10",
+            "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "cards": []
+    },
+    "check-failed": {
+      "step": {
+        "action": {
+          "type": "Command",
+          "role": "Reviewer",
+          "key": "review@aaaaaaaa",
+          "body": "@review\n🤖 **YADA**\n\nCheck ci-gate failed on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.\n\n<!-- yada-command:v1 {\"key\":\"review@aaaaaaaa\"} -->",
+          "pullRequest": {
+            "number": 10,
+            "id": "PR_10"
+          }
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "AI review"
+        }
+      ]
+    },
+    "notice-posted": {
+      "step": {
+        "action": {
+          "type": "Merge",
+          "pullRequest": {
+            "id": "PR_10",
+            "number": 10,
+            "url": "https://github.test/pull/10",
+            "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        }
+      },
+      "cards": []
+    }
+  },
+  "login": {
+    "admitted": {
+      "step": {
+        "action": {
+          "type": "Command",
+          "role": "Worker",
+          "key": "worker@admission-2026-11-23T09:00:00Z",
+          "body": "@worker\n🤖 **YADA**\n\nBrief: the text of issue #1 at its admission of 2026-11-23T09:00:00Z.\n\n<!-- yada-command:v1 {\"key\":\"worker@admission-2026-11-23T09:00:00Z\"} -->"
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "worker-running": {
+      "step": {
+        "waits": "The Worker run of https://github.test/issues/1#IC_w runs."
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "In work"
+        }
+      ]
+    },
+    "review-approved": {
+      "step": {
+        "action": {
+          "type": "Notice",
+          "id": "n-af14abec0ff235e7",
+          "body": "<!-- yada-notice:v1 {\"id\":\"n-af14abec0ff235e7\",\"pr\":\"https://github.test/pull/10\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"} -->\n@dev-one PR https://github.test/pull/10 at head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is ready for a human review and merge: the Reviewer approved this head in https://github.test/pull/10#PRR_ok, and each check passed except the human gates owner-review. YADA does not merge it. A new push starts a new review, and its approval gets a new notice.",
+          "review": true
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "Waiting for domain review"
+        }
+      ]
+    },
+    "check-failed": {
+      "step": {
+        "action": {
+          "type": "Notice",
+          "id": "n-af14abec0ff235e7",
+          "body": "<!-- yada-notice:v1 {\"id\":\"n-af14abec0ff235e7\",\"pr\":\"https://github.test/pull/10\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"} -->\n@dev-one PR https://github.test/pull/10 at head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa is ready for a human review and merge: the Reviewer approved this head in https://github.test/pull/10#PRR_ok, and each check passed except the human gates owner-review, ci-gate. YADA does not merge it. A new push starts a new review, and its approval gets a new notice.",
+          "review": true
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "Waiting for domain review"
+        }
+      ]
+    },
+    "notice-posted": {
+      "step": {
+        "action": {
+          "type": "Hook",
+          "id": "h-3a4ecf0c29710467",
+          "hook": "announce",
+          "run": [
+            "node",
+            "hooks/announce.ts"
+          ],
+          "timeoutSeconds": 30,
+          "input": "{\"version\":1,\"id\":\"h-3a4ecf0c29710467\",\"hook\":\"announce\",\"event\":\"review-ready\",\"project\":\"human\",\"repository\":\"example/one\",\"issue\":{\"number\":1,\"url\":\"https://github.test/issues/1\"},\"pullRequest\":{\"number\":10,\"url\":\"https://github.test/pull/10\",\"title\":\"Show the cover\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"branch\":\"yada/issue-1-st-1-cover\",\"base\":\"main\"},\"notice\":\"https://github.test/issues/1#IC_notice\",\"gates\":[\"owner-review\"],\"earlier\":[]}",
+          "body": "<!-- yada-hook:v1 {\"id\":\"h-3a4ecf0c29710467\",\"hook\":\"announce\",\"on\":\"review-ready\",\"pr\":\"https://github.test/pull/10\",\"head\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"} -->\nThe hook announce ran for PR https://github.test/pull/10 at head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (review-ready)."
+        }
+      },
+      "cards": [
+        {
+          "issue": 1,
+          "column": "Waiting for domain review"
+        }
+      ]
+    }
+  }
+}

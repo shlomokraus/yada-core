@@ -1,0 +1,5 @@
+/.yada/locks/
+/.yada/logs/
+/.yada/cache/
+/projects/*/config.local.json
+/yada.local.json

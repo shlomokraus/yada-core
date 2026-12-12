@@ -1,0 +1,25 @@
+#!/bin/sh
+# gh for a YADA agent (Book chapter 17): runs the next gh on PATH with GH_TOKEN set to the agent's token from src/token-cli.ts. With
+# GitHub Apps that is the token that the agent's YADA_GITHUB_* variables name. In login mode, when YADA_GITHUB_LOGIN is set, the guard
+# (src/gh-guard-cli.ts) first refuses a command outside the agent's permitted surface, and the token is the login's from the host's gh.
+# git's credential helper `gh auth git-credential` runs through it too.
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || exit 1
+yada=$(dirname -- "$here")
+if [ -n "${YADA_GITHUB_LOGIN:-}" ]; then
+  node "$yada/src/gh-guard-cli.ts" "$@" || exit 1
+fi
+# PATH without every entry that is this directory, also under another name.
+rest=
+set -f
+saved=$IFS
+IFS=:
+for entry in $PATH; do
+  if [ "$(CDPATH= cd -- "$entry" 2>/dev/null && pwd -P)" != "$here" ]; then rest=${rest:+$rest:}$entry; fi
+done
+IFS=$saved
+set +f
+GH_TOKEN=$(node "$yada/src/token-cli.ts") || exit 1
+export GH_TOKEN
+PATH=$rest
+export PATH
+exec gh "$@"

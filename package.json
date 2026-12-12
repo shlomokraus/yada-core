@@ -1,0 +1,19 @@
+{
+  "name": "yada",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.ts start",
+    "test": "node --test 'test/*.test.ts' 'projects/*/test/*.test.ts'",
+    "test:paseo-contract": "node --test test/contracts/paseo.test.mjs",
+    "test:github-contract": "node --test test/contracts/github-change-keys.test.mjs",
+    "book:check": "node src/book-check-cli.ts",
+    "timer": "node src/timer-loop-cli.ts",
+    "timer:status": "node src/timer-control-cli.ts status",
+    "timer:stop": "node src/timer-control-cli.ts stop"
+  }
+}
